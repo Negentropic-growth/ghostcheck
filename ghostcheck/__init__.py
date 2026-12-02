@@ -1,0 +1,1 @@
+"""GhostCheck webpage QA."""

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find broken links, missing images and title problems on a webpage.">
+  <title>GhostCheck | Website link checker</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to audit</a>
+  <header class="header">
+    <div class="frame header-inner">
+      <a class="brand" href="/" aria-label="GhostCheck home"><span class="mini-ghost" aria-hidden="true"></span>Ghost<span>Check</span></a>
+      <span class="header-label">Website link checker</span>
+    </div>
+  </header>
+  <main id="main" class="frame">
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <h1 id="headline">Find what’s<br> <em>broken.</em></h1>
+        <p>Check a webpage for broken links, missing images and a missing title. Get an evidence report you can share.</p>
+        <form id="audit-form">
+          <label for="target-url" class="field-label">Page URL</label>
+          <div class="input-row">
+            <input id="target-url" type="text" inputmode="url" autocomplete="url" spellcheck="false" maxlength="2048" placeholder="https://your-site.com" required>
+            <button class="primary" type="submit" id="scan-button">Run audit</button>
+          </div>
+        </form>
+        <button id="example-button" class="small-link" type="button">Load example report</button>
+      </div>
+      <div class="illustration" aria-hidden="true">
+        <div class="grid-art"></div>
+        <div class="orbit orbit-large"></div>
+        <div class="orbit orbit-small"></div>
+        <div class="ghost">
+          <div class="face"><i></i><i></i></div>
+        </div>
+        <div class="spark spark-top">✦</div><div class="spark spark-bottom">✦</div>
+        <div class="art-code">404</div>
+      </div>
+    </section>
+    <p id="message" class="message" role="status" aria-live="polite">Loading example report…</p>
+    <section id="report" class="report" aria-labelledby="report-heading" hidden>
+      <div class="report-head">
+        <div class="report-identification">
+          <h2 id="report-heading">Audit report</h2>
+          <p id="report-url"></p>
+        </div>
+        <button class="secondary" id="download" type="button">Export Markdown</button>
+      </div>
+      <dl class="metrics" id="metrics">
+        <div><dt>Checks</dt><dd id="count-checked">0</dd></div>
+        <div class="metric-issues"><dt>Issues</dt><dd id="count-issues">0</dd></div>
+        <div class="metric-warnings"><dt>Warnings</dt><dd id="count-warnings">0</dd></div>
+        <div class="metric-healthy"><dt>Healthy</dt><dd id="count-healthy">0</dd></div>
+      </dl>
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-head">
+          <h3 id="results-title">Findings</h3>
+          <div class="filters" aria-label="Filter results">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="issue" aria-pressed="false">Issues</button>
+            <button type="button" data-filter="warning" aria-pressed="false">Warnings</button>
+            <button type="button" data-filter="healthy" aria-pressed="false">Healthy</button>
+          </div>
+        </div>
+        <ul id="findings"></ul>
+        <p id="coverage" class="coverage"></p>
+      </section>
+    </section>
+  </main>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <form method="dialog">
+      <h2 id="export-title">Export Markdown</h2>
+      <label for="markdown-report" class="field-label">Report Markdown</label>
+      <textarea id="markdown-report" rows="12" readonly></textarea>
+      <p id="copy-status" class="copy-status" role="status"></p>
+      <div class="export-actions">
+        <button class="secondary" value="close">Close</button>
+        <button class="secondary" id="copy-report" type="button">Copy</button>
+        <button class="primary" id="download-report" type="button">Download .md</button>
+      </div>
+    </form>
+  </dialog>
+  <footer class="footer frame"><span>GhostCheck</span><span>Kiroween 2026</span></footer>
+</body>
+</html>
