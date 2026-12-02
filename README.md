@@ -22,6 +22,19 @@ GhostCheck reads the original HTML and checks up to 30 unique same-origin links 
 
 ## Deploy
 
+### Vercel
+
+Import the repository using the Hobby plan and keep the default project root.
+The static dashboard is served from `public/`, and Python functions use the
+same audit implementation as the local server. The repository contains the
+deployment configuration in `vercel.json`.
+
+```sh
+python scripts/smoke.py https://YOUR-APP.vercel.app --live-url https://example.com/
+```
+
+### Docker
+
 The Docker image exposes port 8410. On a container host, route HTTPS to the application port and set the health check to `/health`. The live audit needs outbound DNS and public HTTP/HTTPS access.
 
 ```sh
